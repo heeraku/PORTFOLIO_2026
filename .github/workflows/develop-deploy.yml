@@ -1,0 +1,28 @@
+name: Deploy development
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - develop
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v3
+
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 20
+
+      - name: npm install
+        run: |
+          npm install
+          node -v
+          ls -la
+
+      - name: Build
+        run: |
+          npm run build
+          ls -la
